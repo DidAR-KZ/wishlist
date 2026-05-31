@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Вишлист — Список Желаний</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafafa;
+        }
+        /* Плавное появление элементов */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Эффект для карточек */
+        .gift-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gift-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.08);
+        }
+        /* Активная кнопка фильтра */
+        .filter-btn.active {
+            background-color: #171717;
+            color: #ffffff;
+            border-color: #171717;
+        }
+    </style>
+</head>
+<body class="text-[#2d2d2d] antialiased min-h-screen flex flex-col justify-between selection:bg-neutral-200">
+
+    <!-- Главный контейнер сайта -->
+    <main class="max-w-4xl mx-auto px-2 sm:px-6 py-8 sm:py-16 w-full">
+        
+        <!-- ================================================================= -->
+        <!-- ПРИВЕТСТВИЕ И ШАПКА САЙТА -->
+        <!-- ================================================================= -->
+        <header class="text-center mb-8 sm:mb-16 fade-in">
+            <!-- Аватарка -->
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-6">
+                <img src="images/avatar.jpg" alt="Мой аватар" class="w-full h-full object-cover rounded-full border-2 border-white shadow-md">
+                <div class="absolute bottom-1 right-1 bg-white rounded-full p-1 sm:p-1.5 shadow-sm text-xs">✨</div>
+            </div>
+            
+            <h1 class="text-xl sm:text-3xl font-bold tracking-tight mb-2 sm:mb-3">Привет, друзья! 👋</h1>
+            <p class="text-neutral-500 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto px-2">
+                Приближается праздник, и чтобы вам было легче определиться с подарком, я создал этот удобный вишлист. Здесь собраны вещи, которые меня искренне порадуют. Любой ваш выбор — это огромная забота и знак внимания для меня!
+            </p>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- УПРАВЛЕНИЕ И ФИЛЬТРЫ -->
+        <!-- ================================================================= -->
+        <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-8 sm:mb-12 fade-in">
+            <button onclick="filterGifts('all')" class="filter-btn active text-[10px] sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-neutral-200 font-medium text-neutral-600 hover:border-neutral-400 transition-all cursor-pointer">
+                Все подарки
+            </button>
+            <button onclick="filterGifts('cheap')" class="filter-btn text-[10px] sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-neutral-200 font-medium text-neutral-600 hover:border-neutral-400 transition-all cursor-pointer">
+                Приятные мелочи
+            </button>
+            <button onclick="filterGifts('medium')" class="filter-btn text-[10px] sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-neutral-200 font-medium text-neutral-600 hover:border-neutral-400 transition-all cursor-pointer">
+                Средний бюджет
+            </button>
+            <button onclick="filterGifts('expensive')" class="filter-btn text-[10px] sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-neutral-200 font-medium text-neutral-600 hover:border-neutral-400 transition-all cursor-pointer">
+                Особые пожелания
+            </button>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- СПИСОК КАРТОЧЕК ПОДАРКОВ (Мобильді нұсқада 2 қатарлы тор - grid-cols-2) -->
+        <!-- ================================================================= -->
+        <!-- Сетка настроена на grid-cols-2 для мобильных, sm:grid-cols-2, lg:grid-cols-3 на десктопах -->
+        <div id="gifts-grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 fade-in">
+
+            <!-- КАРТОЧКА 1: Коврик для мыши и клавиатуры (Deskmat) -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="cheap">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/ков1.jpg" alt="Коврик для мыши и клавиатуры" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Мелочь
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Большой коврик для мыши</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Хочу качественный фетровый или кожаный дескмат для рабочего стола. Желательно в минималистичном стиле и нейтральном цвете.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Большой коврик для мыши и клавиатуры')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 2: Книги и Саморазвитие -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="cheap">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/books.jpg" alt="Книги" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Мелочь
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Книга (IT/Архитектура)</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Буду рад бумажному изданию. Из интересного: что-то по системному дизайну, архитектуре ПО или качественная казахская классика.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Интересную книгу (IT/Архитектура/Каз. лит-ра)')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://flip.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 3: Минималистичный планер / Блокнот -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="cheap">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?q=80&w=500&auto=format&fit=crop" alt="Блокнот" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Мелочь
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Минималистичный планер</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Для фиксации идей, архитектурных набросков кода и ежедневных задач. Ищу качественный блокнот в точку, А5 формата.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Минималистичный планер или блокнот')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://flip.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 4: Стильный картхолдер -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="cheap">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/карт1.jpg" alt="Картхолдер" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Мелочь
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Кожаный картхолдер</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Тонкий и минималистичный чехол для карт, чтобы избавиться от объемного бумажника. Из матовой черной кожи.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Компактный кожаный картхолдер')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 5: Парфюмированный антисептик или крем для рук -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="cheap">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=500&auto=format&fit=crop" alt="Средства ухода" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Мелочь
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Крем для рук / Уход</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Люблю качественные селективные ароматы (например, Zielinski & Rozen). Нравятся древесные, пряные или кожаные ноты.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Парфюмированный антисептик или крем')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 6: Футбольная кружка ЛЧ -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="cheap">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/кружка.jpg" alt="Футбольная кружка Лига Чемпионов" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Мелочь
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Футбольная кружка (ЛЧ)</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Стильная керамическая кружка с принтом Лиги Чемпионов УЕФА или любимого футбольного клуба («Барселона»).
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Футбольная кружка Лига Чемпионов')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 7: Футболка Барселоны (Джерси) -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/барса.jpg" alt="Футболка Барселоны" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Джерси ФК «Барселона»</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Буду безумно рад домашней или гостевой футболке любимого клуба текущего или классического сезона. Размер: M/L.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Футбольная джерси ФК Барселона')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 8: Настольная игра -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?q=80&w=500&auto=format&fit=crop" alt="Настольная игра" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Настольная игра для компании</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Отличный повод собраться вместе! Рад играм вроде «Catan», «Ticket to Ride» или веселому детективу «Codenames».
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Настольная игра для компании')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://flip.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 9: Качественное худи (Оверсайз) -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=500&auto=format&fit=crop" alt="Худи оверсайз" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Базовое худи оверсайз</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Стильное, плотное худи без лишних принтов. Желательно приглушенных оттенков: темно-серый, оливковый или бежевый. Размер: L.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Базовое худи оверсайз')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 10: Термобутылка для воды -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=500&auto=format&fit=crop" alt="Термобутылка" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Минималистичная термобутылка</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Качественная металлическая термобутылка объемом 500-700 мл. Чтобы вода всегда оставалась холодной в спортзале или поездках.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Термобутылка для воды')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 11: Механическая клавиатура -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?q=80&w=500&auto=format&fit=crop" alt="Клавиатура" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Механическая клавиатура</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Ищу компактный формат 60% или 75%. С тихими переключателями (желтые или красные свитчи) и лаконичным бело-серым дизайном.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Механическая клавиатура')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 12: Сертификаты на одежду -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/одеж.jpg" alt="Сертификаты в магазины одежды" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Сертификат на одежду</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Отличный способ помочь мне обновить гардероб! Буду рад сертификату в любимые магазины (Zara, Massimo Dutti, Pull&Bear).
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Сертификат в магазин одежды')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 13: Мужской одеколон -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/одекалон.jpg" alt="Оригинальный мужской одеколон" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Мужской одеколон / Парфюм</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Оригинальный аромат. Предпочитаю глубокие древесные, свежие цитрусовые или благородные кожаные/пряные ноты.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Оригинальный мужской одеколон')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://goldapple.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 14: Стильная кожаная ветровка -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/кож.jpg" alt="Стильная кожаная ветровка" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Кожаная ветровка / Куртка</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Куртка в минималистичном стиле без лишних принтов. Классический черный или темно-серый цвет. Размер: M/L (оверсайз).
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Стильная кожаная ветровка')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 15: Приглашение поиграть в PS -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/ps.jpg" alt="Совместная игра в консоль" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Вечер PS (PlayStation Party)</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Буду рад поиграть вместе в PS в игровом клубе или у тебя в гостях. С меня — топовый скилл в FC/UFC и кооперативных играх.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Приглашение на вечер PS')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Позову тебя! 🎮
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 16: Поездка на рыбалку -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/рыб.jpg" alt="Поездка на рыбалку" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Поездка на рыбалку</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Настоящий мужской отдых и полный цифровой детокс! Мечтаю выбраться вместе на природу и посидеть у воды с удочкой.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Поездка на рыбалку')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Поедем вместе! 🎣
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 17: Пикник на природе -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/пикник.jpg" alt="Пикник на природе" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Вылазка на пикник / В горы</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Устроить душевный пикник в парке или горах с пледами, вкусной едой, пиццей, поиграть в настолки или просто круто поболтать.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Вылазка на пикник в горы')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Организуем! 🌲
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 18: Классический кожаный ремень -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/рем.jpg" alt="Качественный кожаный ремень" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Качественный кожаный ремень</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Базовый ремень из плотной матовой кожи (черного или темно-коричневого цвета) с лаконичной, аккуратной пряжкой.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Качественный кожаный ремень')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 19: Стильная дорожная сумка -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="medium">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/сумк.jpg" alt="Стильная дорожная сумка" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Средний
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Дорожная сумка для поездок</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Стильный и вместительный спутник для небольших путешествий (weekend bag) из прочного влагозащитного текстиля.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Дорожная сумка для поездок')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 20: Беспроводные наушники -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=500&auto=format&fit=crop" alt="Наушники" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/95 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Беспроводные наушники</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            С хорошим активным шумоподавлением (ANC) для комфортной работы в коворкингах и поездок в дороге.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Беспроводные наушники')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 21: Дополнительный монитор -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/monitor.jpg" alt="Монитор для работы" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Монитор для сетапа</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Мечта разработчика! Классный монитор (24-27 дюймов) с IPS-матрицей для работы с кодом, дизайном и игр.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Монитор для сетапа')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 22: PlayStation 5 -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?q=80&w=500&auto=format&fit=crop" alt="PlayStation 5" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">PlayStation 5 Slim</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Главный спонсор незабываемых вечеров! Мечтаю о версии с дисководом (Disc Edition) для топовых игр.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('PlayStation 5 Slim')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 23: Ретро-слайдер Nokia -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/нок.jpg" alt="Ретро телефон Nokia слайдер" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Ретро-телефон Nokia</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Легендарный слайдер Nokia в хорошем рабочем состоянии (8800, N95 или стальные шедевры).
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Ретро-телефон Nokia слайдер')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://olx.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Искать
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 24: iPhone 17 Pro -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/17.jpg" alt="iPhone 17 Pro" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">iPhone 17 Pro</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Главный флагман года и идеальный рабочий инструмент. Мечтаю о Pro-версии в любом новом цвете от 256 GB.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('iPhone 17 Pro')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 25: Топовый системный блок -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=500&auto=format&fit=crop" alt="Мощный системный блок" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Топовый системный блок</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Рабочая станция и мощная игровая машина. Мечтаю о сборке на процессоре AMD Ryzen 9 / i9 и RTX видеокарте.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Мощный системный блок')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 26: Билет на матч Лиги Чемпионов -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/билет.jpg" alt="Матч Лиги Чемпионов" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Билет на Лигу Чемпионов</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Услышать гимн Лиги Чемпионов вживую на стадионе. Мечтаю о матче любимого клуба («Барселона»).
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Билет на матч Лиги Чемпионов')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://www.uefa.com/uefachampionsleague/ticketing/" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 27: Путешествие -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=500&auto=format&fit=crop" alt="Путешествие на отдых" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Путешествие (перелет + отель)</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Перелет туда-обратно + отель. Мечтаю сменить обстановку и устроить себе крутой цифровой детокс!
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Путешествие (перелет + отель)')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://www.aviata.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Искать
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 28: MacBook -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/macbookr.jpg" alt="MacBook Pro / Air" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">MacBook (Pro / Air)</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Рабочая машина на Apple Silicon (М3/М4) с 16 GB памяти для быстрой разработки и графики.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('MacBook')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 29: Профессиональная камера -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=500&auto=format&fit=crop" alt="Профессиональная беззеркальная камера" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Беззеркальная камера</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Камера Sony, Fujifilm или Canon с хорошим объективом для уличных кадров, портретов и видео.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Профессиональная беззеркальная камера')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 30: Рюкзак Louis Vuitton -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/рюкзак.jpg" alt="Рюкзак Louis Vuitton" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Рюкзак Louis Vuitton</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Премиальный мужской рюкзак в классической темно-серой расцветке Damier Graphite. Лаконичный стиль.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Рюкзак Louis Vuitton')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://ru.louisvuitton.com" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 31: Спортивный велосипед фэтбайк -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/велик.jpg" alt="Спортивный велосипед с толстыми колесами фэтбайк" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Спортивный велосипед</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Фэтбайк или горный велосипед с широкими покрышками для трипов по горам и бездорожью.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Спортивный велосипед с толстыми колесами')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 32: Электронный регулируемый стол -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/стол.jpg" alt="Электронды реттелетін үстел" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Регулируемый стол</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Стол с электроприводом (Standing Desk) для работы сидя и стоя. Настоящее спасение для спины.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Регулируемый стол Standing Desk')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 33: Механические классические часы -->
+            <div class="gift-card bg-white rounded-xl sm:rounded-2xl border border-neutral-100 overflow-hidden flex flex-col justify-between" data-category="expensive">
+                <div>
+                    <div class="h-32 sm:h-48 w-full bg-neutral-100 relative overflow-hidden">
+                        <img src="images/час.jpg" alt="Классические механические часы" class="w-full h-full object-cover">
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-xs text-[8px] sm:text-[10px] font-bold tracking-wider text-neutral-600 px-2.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full uppercase">
+                            Особое
+                        </span>
+                    </div>
+                    <div class="p-3 sm:p-5">
+                        <h3 class="font-semibold text-xs sm:text-base mb-1 leading-snug line-clamp-1">Механические классические часы</h3>
+                        <p class="text-[10px] sm:text-xs text-neutral-400 leading-normal line-clamp-2 sm:line-clamp-none">
+                            Классические механические часы с кожаным ремешком или стальным браслетом и автоподзаводом.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-3 sm:p-5 pt-0 border-t border-neutral-50/50 flex flex-col sm:flex-row gap-1.5 sm:gap-2">
+                    <button onclick="openBookingModal('Механические классические часы')" class="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-lg font-medium transition-colors cursor-pointer text-center whitespace-nowrap overflow-hidden text-ellipsis">
+                        Подарю! ✨
+                    </button>
+                    <a href="https://kaspi.kz" target="_blank" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-[10px] sm:text-xs py-2 px-2.5 sm:py-2.5 sm:px-3 rounded-lg font-medium transition-colors text-center flex items-center justify-center">
+                        Купить
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Кнопка возврата в Instagram -->
+        <footer class="mt-20 text-center">
+            <a href="https://instagram.com/_did10" target="_blank" class="inline-flex items-center gap-2 text-xs text-neutral-400 hover:text-neutral-800 transition-colors uppercase tracking-widest font-medium">
+                <span>← Мой профиль в Instagram</span>
+            </a>
+        </footer>
+
+    </main>
+
+    <!-- Копирайт футер -->
+    <footer class="w-full text-center py-6 border-t border-neutral-100 bg-white">
+        <p class="text-[10px] text-neutral-400 uppercase tracking-widest font-semibold">Мой Вишлист &copy; 2026</p>
+    </footer>
+
+
+    <!-- ================================================================= -->
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ СВЯЗИ / БРОНИРОВАНИЯ -->
+    <!-- ================================================================= -->
+    <div id="booking-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs hidden z-50 items-center justify-center p-4 transition-all duration-300">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-fade-in">
+            <!-- Закрыть окно -->
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-neutral-800 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Контент модального окна -->
+            <div class="text-center">
+                <div class="w-12 h-12 bg-neutral-100 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">🎉</div>
+                <h3 class="text-lg font-bold text-neutral-900 mb-2">Отличный выбор!</h3>
+                <p class="text-xs text-neutral-500 mb-6">Чтобы другие гости не выбрали тот же подарок, пожалуйста, напиши мне в Direct или мессенджер, что ты хочешь забронировать:</p>
+                
+                <!-- Бокс с готовым текстом сообщения -->
+                <div class="bg-neutral-50 border border-neutral-200 rounded-xl p-4 text-left mb-6 relative">
+                    <p class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Текст сообщения:</p>
+                    <p id="generated-msg" class="text-sm font-medium text-neutral-800 italic pr-8">Привет! Я хочу подарить тебе...</p>
+                    <button onclick="copyMessage()" class="absolute bottom-3 right-3 text-neutral-400 hover:text-neutral-800" title="Скопировать">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Уведомление о копировании -->
+                <div id="copy-toast" class="hidden text-xs text-emerald-600 font-medium mb-4">
+                    ✓ Скопировано в буфер обмена!
+                </div>
+
+                <!-- Быстрые переходы к связи -->
+                <div class="grid grid-cols-2 gap-2">
+                    <a id="instagram-btn" href="https://instagram.com/_did10" target="_blank" class="bg-[#171717] hover:bg-black text-white py-3 px-4 rounded-xl text-xs font-semibold tracking-wide transition-colors text-center">
+                        Написать в Instagram
+                    </a>
+                    <a id="whatsapp-btn" href="https://wa.me/77780508605" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-4 rounded-xl text-xs font-semibold tracking-wide transition-colors text-center">
+                        В WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================================================= -->
+    <!-- ФУНКЦИОНАЛ И СКРИПТЫ -->
+    <!-- ================================================================= -->
+    <script>
+        // Функция фильтрации подарков
+        function filterGifts(category) {
+            const cards = document.querySelectorAll('.gift-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // 1. Смена активной кнопки
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // 2. Скрытие/Отображение карточек с анимацией
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'flex';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 200);
+                }
+            });
+        }
+
+        // Логика модального окна бронирования
+        const modal = document.getElementById('booking-modal');
+        const generatedMsg = document.getElementById('generated-msg');
+        const instagramBtn = document.getElementById('instagram-btn');
+        const whatsappBtn = document.getElementById('whatsapp-btn');
+        const copyToast = document.getElementById('copy-toast');
+
+        // Ваши контактные данные
+        const myInstagramUsername = '_did10'; 
+        const myWhatsAppNumber = '77780508605'; 
+
+        function openBookingModal(giftName) {
+            const messageText = `Привет! Я хочу забронировать и подарить тебе "${giftName}" с твоего сайта-вишлиста 🎁.`;
+            generatedMsg.textContent = messageText;
+            
+            instagramBtn.href = `https://instagram.com/${myInstagramUsername}`;
+            whatsappBtn.href = `https://wa.me/${myWhatsAppNumber}?text=${encodeURIComponent(messageText)}`;
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeBookingModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto'; 
+            copyToast.classList.add('hidden');
+        }
+
+        // Копирование текста
+        function copyMessage() {
+            const textToCopy = generatedMsg.textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                copyToast.classList.remove('hidden');
+                setTimeout(() => {
+                    copyToast.classList.add('hidden');
+                }, 3000);
+            } catch (err) {
+                console.error('Не удалось скопировать текст: ', err);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                closeBookingModal();
+            }
+        }
+    </script>
+</body>
+</html>
